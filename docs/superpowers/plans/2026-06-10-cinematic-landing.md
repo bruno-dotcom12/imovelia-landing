@@ -578,6 +578,7 @@ Design language: near-black `#07080C`, brand accent `#5577F5`, Instrument Serif 
     <section id="hero" aria-label="Apresentação">
       <video
         id="hero-video"
+        aria-hidden="true"
         muted
         playsinline
         preload="auto"
@@ -767,6 +768,7 @@ a { color: inherit; }
   font-size: clamp(2.6rem, 7vw, 5.2rem);
   line-height: 1.04;
   letter-spacing: -0.01em;
+  overflow-wrap: break-word;
 }
 .display em { font-style: italic; }
 .display .acento, .titulo .acento { color: var(--acento-claro); }
