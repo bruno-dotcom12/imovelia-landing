@@ -347,3 +347,10 @@ main { position: relative; z-index: 1; background: var(--bg); }
   .rodape { flex-direction: column; }
   .card-destaque { max-width: 480px; }
 }
+
+/* ── Movimento reduzido ─────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-dica { animation: none; opacity: 0.6; }
+  .botao, .passo, .card-destaque, .nav-cta { transition: none; }
+}
