@@ -4,8 +4,168 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ImóvelIA — A cidade inteira, analisada</title>
+    <meta
+      name="description"
+      content="Análise independente de empreendimentos em São Paulo: 12 dimensões, pesos públicos, zero corretor. Gratuito."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%235577F5'/%3E%3Ctext x='50' y='68' font-family='Georgia, serif' font-style='italic' font-size='60' fill='white' text-anchor='middle'%3EiA%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body>
+    <nav class="nav">
+      <a class="nav-logo" href="#topo" aria-label="ImóvelIA">
+        <span class="logo-badge">iA</span>
+        <span class="logo-nome">Imóvel<em>IA</em></span>
+      </a>
+      <a class="nav-cta" href="https://imovelia.vercel.app">Abrir o app</a>
+    </nav>
+
+    <!-- ── HERO: filme de scroll ───────────────────────────── -->
+    <section id="hero" aria-label="Apresentação">
+      <video
+        id="hero-video"
+        muted
+        playsinline
+        preload="auto"
+        poster="/video/hero-poster.jpg"
+      ></video>
+      <div class="hero-veu" aria-hidden="true"></div>
+
+      <div class="hero-conteudo">
+        <div class="hero-linha" data-etapa="0">
+          <p class="eyebrow mono">São Paulo · análise independente</p>
+          <h1 class="display">A cidade inteira,<br /><em>analisada.</em></h1>
+        </div>
+        <div class="hero-linha" data-etapa="1">
+          <p class="display">
+            <em class="acento">86</em> empreendimentos.<br />
+            <em class="acento">12</em> dimensões.<br />
+            Zero corretor.
+          </p>
+        </div>
+        <div class="hero-linha hero-linha-final" data-etapa="2">
+          <p class="display">Decida com <em>dados</em>,<br />não com discurso.</p>
+          <a class="botao" href="https://imovelia.vercel.app">Explorar empreendimentos</a>
+        </div>
+      </div>
+
+      <p class="hero-dica mono" aria-hidden="true">role para explorar ↓</p>
+    </section>
+
+    <main id="topo">
+      <!-- ── STATS ─────────────────────────────────────────── -->
+      <section class="stats" aria-label="Números">
+        <div class="stats-grid">
+          <div class="stat reveal">
+            <span class="stat-num mono"><span class="contador" id="stat-total" data-valor="86">0</span></span>
+            <span class="stat-rotulo">empreendimentos analisados</span>
+          </div>
+          <div class="stat reveal">
+            <span class="stat-num mono"><span class="contador" id="stat-dimensoes" data-valor="12">0</span></span>
+            <span class="stat-rotulo">dimensões no score</span>
+          </div>
+          <div class="stat reveal">
+            <span class="stat-num mono"><span class="contador" id="stat-bairros" data-valor="48">0</span></span>
+            <span class="stat-rotulo">bairros cobertos</span>
+          </div>
+        </div>
+        <p class="stats-fonte mono" id="fonte-dados">dados ao vivo da nossa API</p>
+      </section>
+
+      <!-- ── COMO FUNCIONA ─────────────────────────────────── -->
+      <section class="secao" id="como-funciona" aria-labelledby="t-como">
+        <p class="eyebrow mono reveal">Como funciona</p>
+        <h2 class="titulo reveal" id="t-como">Três passos.<br /><em>Nenhuma conversa de vendedor.</em></h2>
+        <div class="passos">
+          <article class="passo reveal">
+            <span class="passo-num mono">01</span>
+            <h3>Busque</h3>
+            <p>Filtre por bairro, preço/m², financiamento, metrô. Mapa e lista, sem cadastro.</p>
+          </article>
+          <article class="passo reveal">
+            <span class="passo-num mono">02</span>
+            <h3>Analise</h3>
+            <p>Cada empreendimento recebe um score 0–100 em 12 dimensões, com pesos públicos por perfil.</p>
+          </article>
+          <article class="passo reveal">
+            <span class="passo-num mono">03</span>
+            <h3>Decida</h3>
+            <p>Compare lado a lado e decida com dados oficiais — FipeZAP, TJSP, Metrô, Reclame Aqui.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ── METODOLOGIA ───────────────────────────────────── -->
+      <section class="secao" id="metodologia" aria-labelledby="t-met">
+        <p class="eyebrow mono reveal">Metodologia aberta</p>
+        <h2 class="titulo reveal" id="t-met"><em>12 dimensões.</em><br />Pesos públicos e auditáveis.</h2>
+        <p class="secao-sub reveal">
+          Cada dimensão pontua de 0 a 100 com dados oficiais. Os pesos mudam conforme o seu
+          perfil — morar, investir ou MCMV — e estão todos publicados no app.
+        </p>
+        <div class="dimensoes">
+          <div class="dim-grupo reveal">
+            <h3 class="dim-grupo-titulo mono">Core</h3>
+            <div class="dim" data-nome="Preço relativo"><span>Preço relativo</span><div class="dim-barra"><div class="dim-barra-fill" data-peso="100"></div></div></div>
+            <div class="dim" data-nome="Construtora"><span>Construtora</span><div class="dim-barra"><div class="dim-barra-fill" data-peso="100"></div></div></div>
+            <div class="dim" data-nome="Localização"><span>Localização</span><div class="dim-barra"><div class="dim-barra-fill" data-peso="100"></div></div></div>
+            <div class="dim" data-nome="Valorização histórica"><span>Valorização histórica</span><div class="dim-barra"><div class="dim-barra-fill" data-peso="100"></div></div></div>
+            <div class="dim" data-nome="Obras futuras"><span>Obras futuras</span><div class="dim-barra"><div class="dim-barra-fill" data-peso="100"></div></div></div>
+          </div>
+          <div class="dim-grupo reveal">
+            <h3 class="dim-grupo-titulo mono">Investimento</h3>
+            <div class="dim"><span>Rental yield</span><div class="dim-barra"><div class="dim-barra-fill" data-peso="100"></div></div></div>
+            <div class="dim"><span>Viabilidade financeira</span><div class="dim-barra"><div class="dim-barra-fill" data-peso="100"></div></div></div>
+            <div class="dim"><span>Liquidez de saída</span><div class="dim-barra"><div class="dim-barra-fill" data-peso="100"></div></div></div>
+            <div class="dim"><span>Risco de obra</span><div class="dim-barra"><div class="dim-barra-fill" data-peso="100"></div></div></div>
+          </div>
+          <div class="dim-grupo reveal">
+            <h3 class="dim-grupo-titulo mono">Cidadania</h3>
+            <div class="dim"><span>Segurança do entorno</span><div class="dim-barra"><div class="dim-barra-fill" data-peso="100"></div></div></div>
+            <div class="dim"><span>Qualidade urbana</span><div class="dim-barra"><div class="dim-barra-fill" data-peso="100"></div></div></div>
+            <div class="dim"><span>Risco ambiental</span><div class="dim-barra"><div class="dim-barra-fill" data-peso="100"></div></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── DESTAQUES ─────────────────────────────────────── -->
+      <section class="secao" id="destaques" aria-labelledby="t-dest">
+        <p class="eyebrow mono reveal">Destaques de hoje</p>
+        <h2 class="titulo reveal" id="t-dest">Os <em>3 maiores scores</em><br />da cidade agora.</h2>
+        <div class="destaques-grid" id="destaques-grid">
+          <!-- preenchido por src/render.ts -->
+        </div>
+      </section>
+
+      <!-- ── CTA FINAL ─────────────────────────────────────── -->
+      <section class="cta-final" id="cta-final" aria-labelledby="t-cta">
+        <div class="cta-fundo" aria-hidden="true"></div>
+        <h2 class="display reveal" id="t-cta">O seu próximo endereço,<br /><em>sem achismo.</em></h2>
+        <a class="botao botao-grande reveal" href="https://imovelia.vercel.app">Explorar empreendimentos</a>
+        <p class="cta-nota mono reveal">gratuito · sem cadastro · metodologia pública</p>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <p>
+        ImóvelIA — análise independente de imóveis em São Paulo.
+        Dados oficiais (FipeZAP, Metrô SP, TJSP, Reclame Aqui), pesos públicos, sem comissão.
+      </p>
+      <p class="mono">
+        <a href="https://imovelia.vercel.app">app</a> ·
+        <a href="https://imovelia.vercel.app">metodologia</a> ·
+        <a href="mailto:contato@imovelia.com.br">contato</a>
+      </p>
+    </footer>
+
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
