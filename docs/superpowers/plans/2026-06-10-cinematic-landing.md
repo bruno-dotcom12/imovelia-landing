@@ -1133,6 +1133,7 @@ export function renderizar(dados: DadosLanding): void {
 
 ```ts
 import './style.css';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { carregarDados } from './data/api';
 import { renderizar } from './render';
 import { initHero } from './scroll/hero';
@@ -1145,6 +1146,8 @@ initHero(reduzido);
 carregarDados().then((dados) => {
   renderizar(dados);
   initReveals(reduzido);
+  // Os cards injetados mudam a altura da página; re-mede os triggers.
+  ScrollTrigger.refresh();
 });
 ```
 
@@ -1314,7 +1317,7 @@ export function initReveals(reduzido: boolean): void {
 
   if (reduzido) {
     contadores.forEach((el) => { el.textContent = el.dataset.valor ?? '0'; });
-    barras.forEach((el) => { el.style.width = '100%'; });
+    barras.forEach((el) => { el.style.width = `${el.dataset.peso ?? 100}%`; });
     return;
   }
 

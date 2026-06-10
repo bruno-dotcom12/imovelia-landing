@@ -11,7 +11,7 @@ export function initReveals(reduzido: boolean): void {
 
   if (reduzido) {
     contadores.forEach((el) => { el.textContent = el.dataset.valor ?? '0'; });
-    barras.forEach((el) => { el.style.width = '100%'; });
+    barras.forEach((el) => { el.style.width = `${el.dataset.peso ?? 100}%`; });
     return;
   }
 

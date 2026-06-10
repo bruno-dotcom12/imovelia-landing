@@ -1,4 +1,5 @@
 import './style.css';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { carregarDados } from './data/api';
 import { renderizar } from './render';
 import { initHero } from './scroll/hero';
@@ -11,4 +12,6 @@ initHero(reduzido);
 carregarDados().then((dados) => {
   renderizar(dados);
   initReveals(reduzido);
+  // Os cards injetados mudam a altura da página; re-mede os triggers.
+  ScrollTrigger.refresh();
 });
