@@ -23,8 +23,6 @@ export function initHero(reduzido: boolean): void {
     video.autoplay = true;
     video.play().catch(() => {});
     gsap.set(linhas[0], { autoAlpha: 1 });
-    const final = document.querySelector('.hero-linha-final .botao');
-    if (final) gsap.set('.hero-linha-final', { autoAlpha: 0 });
     return;
   }
 
@@ -70,6 +68,17 @@ export function initHero(reduzido: boolean): void {
     tl.to('.hero-dica', { autoAlpha: 0, duration: 0.04 }, 0.02);
   };
 
-  if (video.readyState >= 1) montar();
-  else video.addEventListener('loadedmetadata', montar, { once: true });
+  let montado = false;
+  const montarUmaVez = (): void => {
+    if (montado) return;
+    montado = true;
+    montar();
+  };
+
+  if (video.readyState >= 1) montarUmaVez();
+  else {
+    video.addEventListener('loadedmetadata', montarUmaVez, { once: true });
+    // Vídeo indisponível: o filme de headlines roda mesmo assim sobre o poster.
+    video.addEventListener('error', montarUmaVez, { once: true });
+  }
 }
